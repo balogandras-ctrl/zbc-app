@@ -1,0 +1,4 @@
+# project_id is filled in when the repo is linked to a Supabase project (Lovable or `supabase link`).
+
+[functions.calendar-feed]
+verify_jwt = false   # calendar apps subscribe without a login; the secret token in the URL is the key

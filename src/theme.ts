@@ -1,0 +1,22 @@
+// Colours for places that need them in JS (icon `color` props, inline gradients). Same values as tailwind.config.ts.
+export const colors = {
+  navy: '#00294C',
+  deep: '#031E32',
+  panel: '#0B3159',
+  border: '#29537A',
+  gold: '#C5A15B',
+  goldDark: '#A67F2E',
+  goldActive: '#C9A84C',
+  goldDeep: '#B88100',
+  iconBlue: '#89A8D8',
+  gray10: '#F7F7F7',
+  gray20: '#F2F2F2',
+  gray30: '#E6E6E6',
+  gray40: '#C7C7C7',
+  gray50: '#A6A6A6',
+  gray60: '#8A8A8A',
+  error: '#FB1818',
+  white: '#FFFFFF',
+  black: '#1A1A1A',
+  overlay: 'rgba(138,138,138,0.5)',
+};

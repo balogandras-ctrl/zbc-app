@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { @apply bg-navy font-sans text-ink-20 antialiased; }
+  /* the app is a phone-width column, centred on larger screens */
+  #root { @apply mx-auto flex max-w-[560px] flex-col; }
+  button { @apply cursor-pointer disabled:cursor-default; }
+}
+
+@layer components {
+  /* type scale of the mobile app (src/theme.ts) */
+  .t-body { @apply text-base leading-[22px] text-ink-20; }
+  .t-small { @apply text-xs leading-[17px] text-ink-30; }
+  .t-label { @apply text-sm leading-5 text-ink-50; }
+  .t-title { @apply text-2xl leading-[34px] text-ink-20; }
+  .t-subtitle { @apply text-lg leading-[25px] text-ink-20; }
+  .t-tile { @apply text-xl leading-7 text-ink-20; }
+}
