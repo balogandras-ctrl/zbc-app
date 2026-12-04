@@ -59,6 +59,22 @@ npm run dev                 # http://localhost:8080
 | Admin console | the `/admin` page of the app |
 | Zen Temple, landing page | separate projects, not in this repository |
 
+## Bringing the data over from the old database
+
+The members, contacts, gratitude cards, messages and events of the previous (AWS) version move straight from the
+old PostgreSQL into the Supabase database. **Nothing of it goes through this repository** (it is public).
+
+1. Apply the migrations to the Supabase project first (see above).
+2. `supabase/tools/legacy-import/export.sh <old database URL> <folder outside the repo>` writes one CSV per table.
+3. `supabase/tools/legacy-import/import.sh <Supabase database URL> <that folder>` loads them in one transaction and
+   prints how many accounts can log in at once and how many must use "Elfelejtett jelszó" first.
+4. If the folder's `image-map.csv` lists files: copy the old server's photo folder and run `upload-images.mjs`
+   (usage in the file).
+5. Delete the folder.
+
+Accounts keep their id, e-mail and password. The import can be run again; it skips what is already there. Accounts
+someone already registered in the new app with the same e-mail must be deleted first (the script names them).
+
 No member data is in this repository. `supabase/seed.sql` holds invented demo accounts for a local Supabase only.
 
 More detail for developers: `docs/context/codemap.md`.

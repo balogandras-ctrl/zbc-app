@@ -8,9 +8,11 @@ do $$ begin
   if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin; end if;
 end $$;
 create table auth.users (
-  id uuid primary key default gen_random_uuid(), email text unique, encrypted_password text, email_confirmed_at timestamptz,
-  banned_until timestamptz, raw_user_meta_data jsonb, last_sign_in_at timestamptz);
-create table auth.identities (id uuid primary key default gen_random_uuid(), user_id uuid references auth.users (id) on delete cascade);
+  id uuid primary key default gen_random_uuid(), instance_id uuid, aud text, role text, email text unique, encrypted_password text,
+  email_confirmed_at timestamptz, banned_until timestamptz, raw_app_meta_data jsonb, raw_user_meta_data jsonb, last_sign_in_at timestamptz,
+  created_at timestamptz, updated_at timestamptz, confirmation_token text, recovery_token text, email_change text, email_change_token_new text);
+create table auth.identities (id uuid primary key default gen_random_uuid(), user_id uuid references auth.users (id) on delete cascade,
+  provider_id text, provider text, identity_data jsonb, created_at timestamptz, updated_at timestamptz);
 create table auth.sessions (id uuid primary key default gen_random_uuid(), user_id uuid references auth.users (id) on delete cascade);
 -- the signed-in user of a test is whatever `set zbc.uid = '...'` says
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('zbc.uid', true), '')::uuid $$;
