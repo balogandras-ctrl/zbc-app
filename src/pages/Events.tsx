@@ -48,6 +48,7 @@ function EventCard({ e, onPress }: { e: ClubEvent; onPress?: () => void }) {
         {e.attending && <span className="rounded-full bg-gold-active px-2.5 py-[3px] text-xs font-semibold text-ink-black">Részt veszel</span>}
       </div>
       <span className="t-label !text-gold">{fmtRange(e)}</span>
+      <span className="t-small">{e.audience === 'ZBC_ONLY' ? 'Csak ZBC-tagoknak' : 'Nyílt rendezvény'}</span>
       {!!e.location && <span className="flex items-center gap-1.5"><MapPin size={16} color={colors.gray50} /><span className="t-label">{e.location}</span></span>}
       {!!e.description && <span className="t-body whitespace-pre-line">{e.description}</span>}
       {e.attendees.length > 0 && (
