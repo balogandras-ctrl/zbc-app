@@ -166,9 +166,12 @@ export interface MessagePeer { id: string; fullName: string | null; companyName:
 export interface Conversation { peer: MessagePeer; last: Message; unread: number }
 export interface ThreadPage { peer: MessagePeer; canWrite: boolean; items: Message[]; nextBefore: string | null }
 
+/** Audience designation; separate from attendee tracking and future registration permissions. */
+export type EventAudience = 'OPEN' | 'ZBC_ONLY';
+
 /** Club calendar event (admin-managed) with the attached members. */
 export interface ClubEvent {
-  id: string; title: string; description: string | null; location: string | null; startsAt: string; endsAt: string | null;
+  id: string; title: string; description: string | null; location: string | null; startsAt: string; endsAt: string | null; audience: EventAudience;
   attendees: { id: string; fullName: string | null; companyName: string | null; photoUrl: string | null }[];
   attending: boolean;
 }
