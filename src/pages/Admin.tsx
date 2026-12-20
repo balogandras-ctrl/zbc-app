@@ -101,15 +101,13 @@ function Members() {
 
 function EventEditor({ event, onDone }: { event: AdminEvent | null; onDone: () => void }) {
   const qc = useQueryClient();
-  const members = useQuery({ queryKey: ['admin', 'users', ''], queryFn: () => adminApi.users('') });
   const [draft, setDraft] = useState<EventInput>({
     title: event?.title ?? '', description: event?.description ?? null, location: event?.location ?? null,
-    startsAt: event?.startsAt ?? '', endsAt: event?.endsAt ?? null, attendeeIds: event?.attendees.map((a) => a.id) ?? [],
+    startsAt: event?.startsAt ?? '', endsAt: event?.endsAt ?? null, audience: event?.audience ?? 'OPEN',
   });
   const done = () => { qc.invalidateQueries({ queryKey: ['admin', 'events'] }); qc.invalidateQueries({ queryKey: ['events'] }); onDone(); };
   const save = useMutation({ mutationFn: () => adminApi.saveEvent(event?.id ?? null, draft), onSuccess: done });
   const remove = useMutation({ mutationFn: () => adminApi.deleteEvent(event!.id), onSuccess: done });
-  const toggle = (id: string) => setDraft((d) => ({ ...d, attendeeIds: d.attendeeIds.includes(id) ? d.attendeeIds.filter((x) => x !== id) : [...d.attendeeIds, id] }));
   return (
     <form className={PANEL} onSubmit={(e) => { e.preventDefault(); save.mutate(); }}>
       <div><Label htmlFor="ev-title">Cím</Label><ZbcInput id="ev-title" value={draft.title} onChangeText={(v) => setDraft({ ...draft, title: v })} maxLength={200} /></div>
@@ -120,13 +118,18 @@ function EventEditor({ event, onDone }: { event: AdminEvent | null; onDone: () =
       <div><Label htmlFor="ev-loc">Helyszín</Label><ZbcInput id="ev-loc" value={draft.location ?? ''} onChangeText={(v) => setDraft({ ...draft, location: v })} maxLength={300} /></div>
       <div><Label htmlFor="ev-desc">Leírás</Label><ZbcTextarea id="ev-desc" value={draft.description ?? ''} onChangeText={(v) => setDraft({ ...draft, description: v })} maxLength={4000} /></div>
       <fieldset>
-        <legend className="t-body mb-1">Résztvevők ({draft.attendeeIds.length})</legend>
-        <div className="flex max-h-52 flex-col gap-1.5 overflow-y-auto rounded border border-line p-2">
-          {members.data?.items.filter((m) => !m.deleted).map((m) => (
-            <label key={m.id} className="t-label flex items-center gap-2 !text-ink-20">
-              <input type="checkbox" className="h-4 w-4 accent-[#C5A15B]" checked={draft.attendeeIds.includes(m.id)} onChange={() => toggle(m.id)} />{m.fullName || m.email}
-            </label>
-          ))}
+        <legend className="t-body mb-1">Rendezvény jellege</legend>
+        <div className="flex flex-wrap gap-4">
+          <label className="t-label flex cursor-pointer items-center gap-2 !text-ink-20">
+            <input type="radio" name="event-audience" className="h-4 w-4 accent-[#C5A15B]"
+              checked={draft.audience === 'OPEN'} onChange={() => setDraft({ ...draft, audience: 'OPEN' })} />
+            Nyílt
+          </label>
+          <label className="t-label flex cursor-pointer items-center gap-2 !text-ink-20">
+            <input type="radio" name="event-audience" className="h-4 w-4 accent-[#C5A15B]"
+              checked={draft.audience === 'ZBC_ONLY'} onChange={() => setDraft({ ...draft, audience: 'ZBC_ONLY' })} />
+            Csak ZBC-tagoknak
+          </label>
         </div>
       </fieldset>
       <ErrorText>{message(save.error ?? remove.error)}</ErrorText>
@@ -152,7 +155,7 @@ function Events() {
       {list.data?.items.map((e) => (
         <button key={e.id} type="button" className={`${PANEL} text-left`} onClick={() => setEditing(e)}>
           <span className="t-body font-semibold">{e.title}</span>
-          <span className="t-small">{dateTime(e.startsAt)}{e.location ? ` · ${e.location}` : ''} · {e.attendees.length} résztvevő</span>
+          <span className="t-small">{dateTime(e.startsAt)}{e.location ? ` · ${e.location}` : ''} · {e.audience === 'ZBC_ONLY' ? 'Csak ZBC-tagoknak' : 'Nyílt'}</span>
         </button>
       ))}
     </>
