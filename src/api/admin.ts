@@ -1,7 +1,7 @@
 // Admin page calls. Every function checks the ADMIN role on the server (private.admin_me in the migration).
 import { MODULES, SERVICES } from '@/lib/catalog';
 import { rpc } from './client';
-import type { ClubEvent, MemberSummary, Role, Tier } from './types';
+import type { ClubEvent, EventAudience, MemberSummary, Role, Tier } from './types';
 
 export interface AdminUser {
   id: string; email: string; role: Role; membershipTier: Tier; tags: string[]; appBaseUntil: string | null; entitlements: string[];
@@ -14,7 +14,7 @@ export interface AdminStats {
   topKeti: MemberSummary[]; topGiven: MemberSummary[]; topReceived: MemberSummary[];
 }
 export type AdminEvent = Omit<ClubEvent, 'attending'>;
-export interface EventInput { title: string; description: string | null; location: string | null; startsAt: string; endsAt: string | null; attendeeIds: string[] }
+export interface EventInput { title: string; description: string | null; location: string | null; startsAt: string; endsAt: string | null; audience: EventAudience }
 export interface AllowedMember { id: string; email: string; fullName: string | null; used: boolean; createdAt: string }
 
 /** What an admin can grant one by one: the services outside the app base subscription and every module. */
